@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Logging you in...</title>
+</head>
+<body>
+  <h2>Please wait, logging you in...</h2>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const token = urlParams.get("token");
+
+    if (token) {
+      localStorage.setItem("rentit_token", token);
+
+      // Redirect to home page after saving token
+      window.location.href = "/index.html";
+    } else {
+      document.body.innerHTML = "<h3>Login failed. No token found.</h3>";
+    }
+  </script>
+</body>
+</html>

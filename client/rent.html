@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rent Properties | RENTit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900 p-6">
+
+  <header class="mb-6 flex justify-between items-center">
+    <h1 class="text-2xl font-bold">🏠 Rent Properties</h1>
+    <a href="/index.html" class="text-blue-600 underline">← Back to Home</a>
+  </header>
+
+  <div id="rent-status" class="mb-4 text-red-600"></div>
+
+  <div id="rent-listings" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+  <script>
+    const token = localStorage.getItem("rentit_token");
+    const status = document.getElementById("rent-status");
+    const container = document.getElementById("rent-listings");
+
+    // Block access if not logged in
+    if (!token) {
+      alert("Please login to access rent properties.");
+      window.location.href = "/index.html";
+    }
+
+    async function loadRentProperties() {
+      try {
+        const res = await fetch("/api/listings", {
+          headers: {
+            "Authorization": `Bearer ${token}`
+          }
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          status.innerText = data.error || "Failed to load properties";
+          return;
+        }
+
+        if (data.length === 0) {
+          status.innerText = "No properties available for rent.";
+          return;
+        }
+
+        container.innerHTML = "";
+
+        data.forEach(property => {
+          const card = document.createElement("div");
+          card.className = "bg-white p-4 rounded shadow";
+
+          card.innerHTML = `
+            <h2 class="text-lg font-semibold">${property.title}</h2>
+            <p class="text-gray-600">${property.location}</p>
+            <p class="font-bold mt-1">₹${property.price}</p>
+            <p class="text-sm text-gray-500 mt-1">${property.description || ""}</p>
+
+            <button
+              class="mt-3 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+              onclick="rentNow('${property.id}')"
+            >
+              Rent Now
+            </button>
+          `;
+
+          container.appendChild(card);
+        });
+
+      } catch (err) {
+        console.error(err);
+        status.innerText = "Something went wrong loading properties.";
+      }
+    }
+
+    function rentNow(propertyId) {
+      alert("Property rented successfully (demo).\nProperty ID: " + propertyId);
+    }
+
+    loadRentProperties();
+  </script>
+
+</body>
+</html>

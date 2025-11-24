@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RENTit | Find your next space</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+  <!-- Navbar -->
+  <header id="navbar-root"></header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+
+    <!-- Action Buttons -->
+    <div class="flex justify-center gap-4 mb-6">
+      <button id="buyBtn" class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+        Buy
+      </button>
+
+      <button id="rentBtn" class="px-6 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+        Rent
+      </button>
+
+      <button id="listPropertyBtn" class="px-6 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">
+        List Property
+      </button>
+    </div>
+
+    <!-- Search Section -->
+    <section class="mb-6" id="search-root"></section>
+
+    <!-- Status / Errors -->
+    <div id="status-root" class="mb-4"></div>
+
+    <!-- Listings -->
+    <section id="listings-root"
+      class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+    </section>
+  </main>
+
+  <!-- App Logic -->
+  <script type="module" src="./app.js"></script>
+
+  <!-- Auth Button Logic -->
+  <script>
+    const token = localStorage.getItem("rentit_token");
+
+    const buyBtn = document.getElementById("buyBtn");
+    const rentBtn = document.getElementById("rentBtn");
+    const listBtn = document.getElementById("listPropertyBtn");
+
+    if (!token) {
+      buyBtn.innerText = "Login to Buy";
+      rentBtn.innerText = "Login to Rent";
+      listBtn.innerText = "Login to List";
+
+      buyBtn.disabled = true;
+      rentBtn.disabled = true;
+      listBtn.disabled = true;
+    }
+
+    listBtn.addEventListener("click", () => {
+      if (!token) {
+        alert("Please login first!");
+        return;
+      }
+      window.location.href = "/list-property.html";
+    });
+
+    buyBtn.addEventListener("click", () => {
+      alert("Buy feature coming soon 🚀");
+    });
+
+    rentBtn.addEventListener("click", () => {
+    window.location.href = "/rent.html";
+    });
+
+  </script>
+
+</body>
+</html>
